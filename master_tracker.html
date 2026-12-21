@@ -18,6 +18,7 @@
       --win-navy: #000080;
       --win-blue-grad: linear-gradient(90deg, #000080 0%, #1084d0 100%);
       --win-green-grad: linear-gradient(90deg, #006400 0%, #2e8b57 100%);
+      --dos-cyan: #00ffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,16 +45,15 @@
       border-right: 2px solid var(--win-black);
       border-bottom: 2px solid var(--win-black);
       box-shadow: inset 1px 1px var(--win-gray-light), inset -1px -1px var(--win-gray-dark);
-      padding: 4px 12px;
-      font-weight: 700;
-      font-size: 12px;
+      padding: 3px 10px;
       font-family: inherit;
-      color: #000000;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      user-select: none;
+      color: #000;
       text-decoration: none;
     }
 
@@ -62,19 +62,18 @@
       border-left: 2px solid var(--win-black);
       border-right: 2px solid var(--win-white);
       border-bottom: 2px solid var(--win-white);
-      box-shadow: inset 1px 1px var(--win-gray-dark), inset -1px -1px var(--win-gray-light);
-      padding: 5px 11px 3px 13px;
+      padding: 4px 9px 2px 11px;
     }
 
-    /* Windows 95 Top Taskbar / Header */
+    /* Taskbar Header */
     header {
       background: var(--win-gray);
-      border-bottom: 2px solid var(--win-black);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-      padding: 4px 16px;
+      border-bottom: 2px solid var(--win-white);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      padding: 3px 6px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
     }
 
     .header-content {
@@ -83,14 +82,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .start-btn {
@@ -148,232 +145,20 @@
       gap: 24px;
     }
 
-    /* Windows 95 Window Frame */
-    .win-window {
-      background: var(--win-gray);
-      border-top: 2px solid var(--win-white);
-      border-left: 2px solid var(--win-white);
-      border-right: 2px solid var(--win-black);
-      border-bottom: 2px solid var(--win-black);
-      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
-      padding: 3px;
-    }
-
-    .win-titlebar {
-      background: var(--win-blue-grad);
-      color: #fff;
-      padding: 3px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .win-ctrl-btn {
-      width: 18px;
-      height: 16px;
-      background: var(--win-gray);
-      border-top: 1px solid var(--win-white);
-      border-left: 1px solid var(--win-white);
-      border-right: 1px solid var(--win-black);
-      border-bottom: 1px solid var(--win-black);
-      font-size: 10px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #000;
-      line-height: 1;
-    }
-
-    .window-body {
-      padding: 16px;
-      background: var(--win-gray);
-    }
-
-    /* Hero Stats in Win95 */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 20px;
-      background: var(--win-white);
-      border-top: 2px solid var(--win-black);
-      border-left: 2px solid var(--win-black);
-      border-right: 2px solid var(--win-white);
-      border-bottom: 2px solid var(--win-white);
-      box-shadow: inset 1px 1px var(--win-gray-dark);
-      padding: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #000;
-      margin-bottom: 6px;
-    }
-
-    .hero-desc {
-      color: #333;
-      font-size: 13px;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stats-card {
-      background: var(--win-gray);
-      border-top: 2px solid var(--win-white);
-      border-left: 2px solid var(--win-white);
-      border-right: 2px solid var(--win-black);
-      border-bottom: 2px solid var(--win-black);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .stats-number {
-      font-size: 38px;
-      font-weight: 800;
-      color: #000080;
-      font-family: 'Fira Code', monospace;
-      line-height: 1;
-    }
-
-    .stats-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #333;
-    }
-
-    /* Season Section */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #808080;
-      padding-bottom: 4px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #000;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 1100px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 700px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    /* Episode Card (Windows 95 Item) */
-    .ep-card {
-      background: var(--win-white);
-      border-top: 2px solid var(--win-black);
-      border-left: 2px solid var(--win-black);
-      border-right: 2px solid var(--win-white);
-      border-bottom: 2px solid var(--win-white);
-      box-shadow: inset 1px 1px var(--win-gray-dark);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .ep-card.completed {
-      background: #f0fff4;
-      border-color: #006400;
-    }
-
-    .ep-badge {
-      font-family: 'Fira Code', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      background: #000080;
-      color: #fff;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-
-    .ep-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #000;
-      line-height: 1.4;
-    }
-
-    .ep-desc {
-      font-size: 11.5px;
-      color: #444;
-      line-height: 1.5;
-    }
-
-    .ep-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #dfdfdf;
-      padding-top: 8px;
-    }
-
-    .status-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      font-family: 'Fira Code', monospace;
-    }
-
-    .status-tag.verified { color: #006400; }
-    .status-tag.in-progress { color: #b8860b; }
-    .status-tag.pending { color: #666; }
-
-  
-    /* Windows 95 Specific Components */
+    /* Overall Hero */
     .hero-card {
-      background: var(--win-gray);
-      border-top: 2px solid var(--win-white);
-      border-left: 2px solid var(--win-white);
-      border-right: 2px solid var(--win-black);
-      border-bottom: 2px solid var(--win-black);
-      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 20px;
+      background: var(--win-white);
+      border-top: 2px solid var(--win-black);
+      border-left: 2px solid var(--win-black);
+      border-right: 2px solid var(--win-white);
+      border-bottom: 2px solid var(--win-white);
+      box-shadow: inset 1px 1px var(--win-gray-dark);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero-card { grid-template-columns: 1fr; }
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     .hero-title {
@@ -387,6 +172,7 @@
       color: #333;
       font-size: 12.5px;
       line-height: 1.5;
+      max-width: 800px;
     }
 
     .stats-grid {
@@ -404,7 +190,7 @@
       box-shadow: inset 1px 1px var(--win-gray-dark);
       padding: 12px 16px;
       text-align: center;
-      min-width: 120px;
+      min-width: 125px;
     }
 
     .stat-val {
@@ -416,14 +202,14 @@
     }
 
     .stat-label {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       color: #555;
       margin-top: 4px;
     }
 
-    /* Windows 95 Season Group Box */
+    /* Season Section */
     .season-section {
       background: var(--win-gray);
       border-top: 2px solid var(--win-white);
@@ -437,12 +223,14 @@
     .season-header {
       background: var(--win-blue-grad);
       color: #fff;
-      padding: 4px 10px;
+      padding: 6px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
       font-weight: 700;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .season-name {
@@ -469,6 +257,20 @@
       background: var(--win-gray);
     }
 
+    /* Phase Header within Season */
+    .phase-divider {
+      background: #e6e6e6;
+      border-top: 1px solid var(--win-white);
+      border-bottom: 1px solid var(--win-gray-dark);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #000080;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     /* Episode Row as Sunken Inset Box */
     .episode-row {
       background: var(--win-white);
@@ -483,10 +285,16 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
+      transition: background 0.2s ease;
     }
 
     .episode-row.completed {
       background: #f0fff4;
+    }
+
+    .episode-row.locked {
+      opacity: 0.7;
+      background: #ececec;
     }
 
     .ep-left {
@@ -502,6 +310,12 @@
       font-size: 11px;
       font-weight: 800;
       padding: 2px 6px;
+      min-width: 55px;
+      text-align: center;
+    }
+
+    .ep-badge.video-badge {
+      background: #6a1b9a;
     }
 
     .ep-title {
@@ -519,14 +333,14 @@
     .ep-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .status-badge {
       font-family: 'Fira Code', monospace;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 8px;
     }
 
     .status-badge.complete {
@@ -541,6 +355,50 @@
       border: 1px solid #d6d8db;
     }
 
+    .status-badge.in-progress {
+      color: #856404;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+    }
+
+    .status-badge.locked {
+      color: #721c24;
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Video Watch Toggle Button */
+    .watch-btn {
+      background: var(--win-gray);
+      border-top: 2px solid var(--win-white);
+      border-left: 2px solid var(--win-white);
+      border-right: 2px solid var(--win-black);
+      border-bottom: 2px solid var(--win-black);
+      box-shadow: inset 1px 1px var(--win-gray-light), inset -1px -1px var(--win-gray-dark);
+      color: #000;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .watch-btn.watched {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+      box-shadow: inset 1px 1px #a3d9a5;
+    }
+
+    .watch-btn:active {
+      border-top: 2px solid var(--win-black);
+      border-left: 2px solid var(--win-black);
+      border-right: 2px solid var(--win-white);
+      border-bottom: 2px solid var(--win-white);
+    }
+
     .run-btn {
       background: var(--win-gray);
       border-top: 2px solid var(--win-white);
@@ -551,9 +409,11 @@
       color: #000;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 12px;
+      padding: 4px 12px;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .run-btn:active {
@@ -561,9 +421,54 @@
       border-left: 2px solid var(--win-black);
       border-right: 2px solid var(--win-white);
       border-bottom: 2px solid var(--win-white);
-      padding: 4px 11px 2px 13px;
     }
 
+    /* Milestone Unlock Banner */
+    .milestone-banner {
+      background: #eef2f7;
+      border: 2px dashed #99aab5;
+      padding: 16px 20px;
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: all 0.3s ease;
+    }
+
+    .milestone-banner.unlocked {
+      background: #e8f5e9;
+      border: 2px solid #2e7d32;
+      box-shadow: 0 0 10px rgba(46, 125, 50, 0.2);
+    }
+
+    .milestone-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1b5e20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .milestone-banner:not(.unlocked) .milestone-title {
+      color: #37474f;
+    }
+
+    .milestone-desc {
+      font-size: 12px;
+      color: #555;
+      margin-top: 3px;
+    }
+
+    .milestone-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Export Bar Footer */
     .export-bar {
       background: var(--win-gray);
       border-top: 2px solid var(--win-white);
@@ -595,41 +500,29 @@
       align-items: center;
       gap: 6px;
     }
-
-    .export-btn:active {
-      border-top: 2px solid var(--win-black);
-      border-left: 2px solid var(--win-black);
-      border-right: 2px solid var(--win-white);
-      border-bottom: 2px solid var(--win-white);
-      padding: 7px 15px 5px 17px;
-    }
-
   </style>
 </head>
 <body>
 
-    <header>
+  <header>
     <div class="header-content">
       <div class="brand-group">
-        <div class="start-btn" onclick="location.href='index.html'" title="Return to Try-IT Homepage">
+        <div class="start-btn" onclick="location.href='index.html'" title="Return to Try-IT Labs Homepage">
           <span>🪟</span> <strong>Start</strong>
         </div>
         <div class="task-bar-item">
-          <span>📊</span> <span>Try-IT Labs: Master Curriculum Tracker</span>
+          <span>📊</span> <span>Try-IT Labs: Season 0 Curriculum Tracker</span>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="win-btn" onclick="exportMasterPortfolio()">
-          <span>🎓</span> Export Portfolio...
-        </button>
-        <button class="win-btn" onclick="document.getElementById('import-file').click()">
-          <span>📥</span> Import Portfolio...
-        </button>
+        <a href="index.html" class="win-btn"><span>🏠</span> Home</a>
+        <button class="win-btn" onclick="exportMasterPortfolio()"><span>🎓</span> Export Progress</button>
+        <button class="win-btn" onclick="document.getElementById('import-file').click()"><span>📥</span> Import Progress</button>
         <input type="file" id="import-file" style="display: none;" onchange="importMasterPortfolio(event)" accept=".json">
         
         <div class="system-tray" id="sys-clock">
-          <span>19:28 EST</span>
+          <span>19:30 EST</span>
         </div>
       </div>
     </div>
@@ -640,16 +533,16 @@
     <!-- Overall Hero -->
     <section class="hero-card">
       <div>
-        <h2 class="hero-title">Your Enterprise Homelab Curriculum</h2>
+        <h2 class="hero-title">Your Enterprise IT Homelab Curriculum</h2>
         <p class="hero-desc">
-          Every runbook you complete in Try-IT Labs syncs automatically to this Master Tracker. Track your hands-on systems engineering, threat emulation, and perimeter security milestones in one place.
+          Track your progress from Ground Zero to a 100% software-defined enterprise IT lab (Build | Instrument | Break-Fix | Harden). Check off each Foundation episode and runbook below as you complete it. Progress saves locally in your browser.
         </p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-pill">
-          <div class="stat-val" id="stat-completed">0 / 6</div>
-          <div class="stat-label">Episodes Banked</div>
+          <div class="stat-val" id="stat-completed">0 / 7</div>
+          <div class="stat-label">Milestones Banked</div>
         </div>
         <div class="stat-pill">
           <div class="stat-val" id="stat-pct">0%</div>
@@ -663,100 +556,143 @@
       <div class="season-header">
         <div class="season-title-group">
           <span class="season-tag">Season 0</span>
-          <h3 class="season-name">Foundation & Enterprise Bare-Metal Infrastructure</h3>
+          <h3 class="season-name">Foundation &amp; Enterprise Bare-Metal Infrastructure</h3>
         </div>
-        <span style="font-size: 0.85rem; color: var(--text-muted);">Hardware: Dell R640s • Dell S3124 • PA-220</span>
+        <span style="font-size: 0.85rem; color: #fff; font-family: 'Fira Code', monospace;">Fabric: Proxmox VE 8.x | pfSense | 100% Software-Defined</span>
       </div>
 
       <div class="episode-list">
 
-        <!-- Ep 0.1 -->
-        <div class="episode-row" id="row-s0_ep01">
+        <!-- PHASE 1 HEADER -->
+        <div class="phase-divider">
+          <span>PHASE 1: ARCHITECTURAL FOUNDATION (VIDEOS | FREE RUNBOOKS | 4-CHECK PROOF)</span>
+          <span id="phase1-badge" style="font-family: 'Fira Code'; font-size: 11px;">0 / 4 Completed</span>
+        </div>
+
+        <!-- Ep 0.0 -->
+        <div class="episode-row" id="row-s0_ep00">
           <div class="ep-left">
-            <span class="ep-badge">EP 0.1</span>
+            <span class="ep-badge video-badge">EP 0.0</span>
             <div>
-              <h4 class="ep-title">Enterprise Architecture & Threat Model Blueprint</h4>
-              <p class="ep-sub">Design 3-tier sandbox segmentation, IP subnet plan, and zone trust boundaries.</p>
+              <h4 class="ep-title">Welcome to Try-IT Labs: Season 0 Channel Trailer (LIVE)</h4>
+              <p class="ep-sub">The 5 W's, the 4-stage engineering flywheel (Build | Instrument | Break-Fix | Harden), and the Ground Zero flight simulator model.</p>
             </div>
           </div>
           <div class="ep-right">
-            <span class="status-badge complete" id="status-s0_ep01">Verified ✓</span>
-            <a href="#" class="run-btn">View Notes</a>
+            <a href="https://www.youtube.com/watch?v=1Gw2lEFUL2k" target="_blank" rel="noopener noreferrer" class="run-btn"><span>🎬</span> Watch Trailer</a>
+            <span class="status-badge pending" id="status-s0_ep00">Pending</span>
+            <button class="watch-btn" id="btn-s0_ep00" onclick="toggleWatchEpisode('s0_ep00')">👁️ Mark Done</button>
+          </div>
+        </div>
+
+        <!-- Ep 0.1 -->
+        <div class="episode-row" id="row-s0_ep01">
+          <div class="ep-left">
+            <span class="ep-badge video-badge">EP 0.1</span>
+            <div>
+              <h4 class="ep-title">Enterprise Subnetting &amp; 5-VLAN Blueprint (Video Drops Mon, Jan 4)</h4>
+              <p class="ep-sub">100% software-defined 10.0.0.0/8 topology, five /24 VLAN zones, Day-1 network hardening, and 4-Check Lab Verification.</p>
+            </div>
+          </div>
+          <div class="ep-right">
+            <a href="runbooks/ep01-subnetting.html" class="run-btn"><span>📘</span> Open Runbook 0.1</a>
+            <span class="status-badge pending" id="status-s0_ep01">Pending</span>
+            <button class="watch-btn" id="btn-s0_ep01" onclick="toggleWatchEpisode('s0_ep01')">👁️ Mark Done</button>
           </div>
         </div>
 
         <!-- Ep 0.2 -->
         <div class="episode-row" id="row-s0_ep02">
           <div class="ep-left">
-            <span class="ep-badge">EP 0.2</span>
+            <span class="ep-badge video-badge">EP 0.2</span>
             <div>
-              <h4 class="ep-title">Hardware Sizing & Enterprise Procurement</h4>
-              <p class="ep-sub">Dual Dell PowerEdge R640 compute cluster, Dell S3124 switch, and PA-220 edge firewall.</p>
+              <h4 class="ep-title">Ground Zero Hardware Sizing &amp; Hardening (Video Drops Thu, Jan 7)</h4>
+              <p class="ep-sub">Start with what you own (4 cores, 16-32 GB RAM, 500 GB SSD, 1 NIC), Incremental Lab Pacing, and BIOS/disk hardening.</p>
             </div>
           </div>
           <div class="ep-right">
-            <span class="status-badge complete" id="status-s0_ep02">Verified ✓</span>
-            <a href="#" class="run-btn">View Specs</a>
+            <a href="runbooks/ep02-hardware.html" class="run-btn"><span>📘</span> Open Runbook 0.2</a>
+            <span class="status-badge pending" id="status-s0_ep02">Pending</span>
+            <button class="watch-btn" id="btn-s0_ep02" onclick="toggleWatchEpisode('s0_ep02')">👁️ Mark Done</button>
           </div>
         </div>
 
         <!-- Ep 0.3 -->
         <div class="episode-row" id="row-s0_ep03">
           <div class="ep-left">
-            <span class="ep-badge">EP 0.3</span>
+            <span class="ep-badge video-badge">EP 0.3</span>
             <div>
-              <h4 class="ep-title">Git & Version Control: Structuring Your Lab Vault</h4>
-              <p class="ep-sub">Repository scaffolding, Obsidian markdown linking, and automated configuration backups.</p>
+              <h4 class="ep-title">Git Version Control &amp; LabOps Hygiene (Video Drops Sun, Jan 10)</h4>
+              <p class="ep-sub">Ed25519 SSH keys, signed Git commits, Master .gitignore safety net, and detect-secrets pre-commit scanning.</p>
             </div>
           </div>
           <div class="ep-right">
-            <span class="status-badge complete" id="status-s0_ep03">Verified ✓</span>
-            <a href="#" class="run-btn">View Repo</a>
+            <a href="runbooks/ep03-git-labops.html" class="run-btn"><span>📘</span> Open Runbook 0.3</a>
+            <span class="status-badge pending" id="status-s0_ep03">Pending</span>
+            <button class="watch-btn" id="btn-s0_ep03" onclick="toggleWatchEpisode('s0_ep03')">👁️ Mark Done</button>
           </div>
         </div>
 
-        <!-- Ep 0.4 (Active Interactive Runbook!) -->
+        <!-- PHASE 1 MILESTONE UNLOCK CARD -->
+        <div class="milestone-banner" id="phase1-milestone-banner">
+          <div>
+            <h4 class="milestone-title" id="phase1-milestone-title">⏳ Phase 1 in Progress: Complete All 4 Foundation Modules</h4>
+            <p class="milestone-desc" id="phase1-milestone-desc">Watch the trailer and complete Runbooks 0.1 through 0.3 above to prep your workstation before the Jan 12 Live World Premiere!</p>
+          </div>
+          <div class="milestone-actions" id="phase1-milestone-actions" style="display: none;">
+            <a href="https://twitch.tv/tryitlabs" class="run-btn" target="_blank" rel="noopener noreferrer"><span>📺</span> Follow Twitch Premiere</a>
+            <a href="https://www.youtube.com/@tryitlabs" class="win-btn" target="_blank" rel="noopener noreferrer"><span>🔴</span> Subscribe on YouTube</a>
+          </div>
+        </div>
+
+        <!-- PHASE 2 HEADER -->
+        <div class="phase-divider" style="margin-top: 10px;">
+          <span>PHASE 2: HYPERVISOR &amp; VIRTUAL NETWORK FABRIC (LIVE TWITCH BUILDS)</span>
+          <span style="font-family: 'Fira Code'; font-size: 11px;">Premieres Tue, Jan 12 at 9:30 PM EST</span>
+        </div>
+
+        <!-- Ep 0.4 -->
         <div class="episode-row" id="row-s0_ep04">
           <div class="ep-left">
             <span class="ep-badge">EP 0.4</span>
             <div>
-              <h4 class="ep-title">Deploying the Hypervisor: Installing Proxmox VE 8.x</h4>
-              <p class="ep-sub">Bare-metal ZFS RAID-1 mirror, Dell S3124 VLAN 10 interface binding, and repo hardening.</p>
+              <h4 class="ep-title">Bare-Metal Proxmox VE 8 Install (World Premiere Live Stream)</h4>
+              <p class="ep-sub">Bare-metal ISO flashing, ZFS storage setup, vmbr0/vmbr1 Linux bridges, and Day-1 hypervisor hardening.</p>
             </div>
           </div>
-          <div class="ep-right">
-            <span class="status-badge in-progress" id="status-s0_ep04">In Progress</span>
-            <a href="ep04_proxmox_preview.html" class="run-btn">Launch Runbook →</a>
+          <div class="ep-right" id="action-s0_ep04">
+            <span class="status-badge locked" id="status-s0_ep04">🎙️ Live Jan 12</span>
+            <a href="https://twitch.tv/tryitlabs" target="_blank" rel="noopener noreferrer" class="run-btn"><span>📺</span> Twitch 9:30 PM EST</a>
           </div>
         </div>
 
         <!-- Ep 0.5 -->
-        <div class="episode-row" id="row-s0_ep05">
+        <div class="episode-row locked" id="row-s0_ep05">
           <div class="ep-left">
-            <span class="ep-badge">EP 0.5</span>
+            <span class="ep-badge" style="background: #555;">EP 0.5</span>
             <div>
-              <h4 class="ep-title">Structuring Network Zones: pfSense & Palo Alto Inter-VLAN Routing</h4>
-              <p class="ep-sub">VLAN trunking on Dell S3124, PA-220 subinterfaces, and top-down sandbox isolation rules.</p>
+              <h4 class="ep-title">pfSense Virtual Router &amp; 5-VLAN Software-Defined Trunking</h4>
+              <p class="ep-sub">Virtual 802.1Q trunking on vmbr1, pfSense VLAN subinterfaces, VLAN 10 management cutover, and strict VLAN 50 sandbox air-gap.</p>
             </div>
           </div>
           <div class="ep-right">
-            <span class="status-badge locked">Upcoming</span>
-            <button class="run-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Locked</button>
+            <span class="status-badge locked">🔒 Upcoming</span>
+            <button class="run-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Jan 19</button>
           </div>
         </div>
 
         <!-- Ep 0.6 -->
-        <div class="episode-row" id="row-s0_ep06">
+        <div class="episode-row locked" id="row-s0_ep06">
           <div class="ep-left">
-            <span class="ep-badge">EP 0.6</span>
+            <span class="ep-badge" style="background: #555;">EP 0.6</span>
             <div>
-              <h4 class="ep-title">Disaster Recovery: Proxmox Backup Server (PBS) & ZFS Deduplication</h4>
-              <p class="ep-sub">Automated block-level snapshot retention and instant VM recovery testing.</p>
+              <h4 class="ep-title">Disaster Recovery: Proxmox Backup Server (PBS) &amp; Verified Restores</h4>
+              <p class="ep-sub">Automated snapshot deduplication, off-box backup strategy, and live bare-metal VM restore drills.</p>
             </div>
           </div>
           <div class="ep-right">
-            <span class="status-badge locked">Upcoming</span>
-            <button class="run-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Locked</button>
+            <span class="status-badge locked">🔒 Upcoming</span>
+            <button class="run-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Coming Soon</button>
           </div>
         </div>
 
@@ -766,68 +702,144 @@
     <!-- Export Bar Footer -->
     <div class="export-bar">
       <div>
-        <h4 style="font-size: 1.1rem; color: #000; font-weight: 800;">Export Proof of Competency</h4>
-        <p style="font-size: 0.85rem; color: #333; margin-top: 2px;">Download a cryptographic JSON or printable PDF portfolio of all completed lab milestones.</p>
+        <h4 style="font-size: 1.1rem; color: #000; font-weight: 800;">Export Your Lab Progress</h4>
+        <p style="font-size: 0.85rem; color: #333; margin-top: 2px;">Download a local JSON backup of your completed Try-IT Labs episodes and runbook milestones so you can restore it on any machine.</p>
       </div>
-      <button class="export-btn" onclick="exportMasterPortfolio()">🎓 Download Proof-of-Work JSON</button>
+      <button class="export-btn" onclick="exportMasterPortfolio()"><span>💾</span> Download Progress JSON</button>
     </div>
 
   </main>
 
   <script>
     const MASTER_KEY = "tryitlabs_master_tracker";
+    const PHASE1_KEY = "tryitlabs_phase1_watch";
+
+    const PHASE1_EPS = ["s0_ep00", "s0_ep01", "s0_ep02", "s0_ep03"];
 
     document.addEventListener("DOMContentLoaded", () => {
       refreshMasterStatus();
     });
 
-    function refreshMasterStatus() {
-      const master = JSON.parse(localStorage.getItem(MASTER_KEY) || "{}");
-      
-      // Check Ep 0.4
-      const ep04 = master["s0_ep04"];
-      const row04 = document.getElementById("row-s0_ep04");
-      const status04 = document.getElementById("status-s0_ep04");
+    function getPhase1State() {
+      return JSON.parse(localStorage.getItem(PHASE1_KEY) || "{}");
+    }
 
-      let completedCount = 3; // Ep 0.1, 0.2, 0.3 pre-completed
-      
-      if (ep04 && ep04.completed) {
-        row04.classList.add("completed");
-        status04.className = "status-badge complete";
-        status04.innerText = "Verified ✓";
-        completedCount++;
-      } else if (ep04 && ep04.percent > 0) {
-        status04.className = "status-badge in-progress";
-        status04.innerText = ep04.percent + "% Done";
+    function toggleWatchEpisode(epId) {
+      const state = getPhase1State();
+      state[epId] = !state[epId];
+      localStorage.setItem(PHASE1_KEY, JSON.stringify(state));
+      refreshMasterStatus();
+    }
+
+    function refreshMasterStatus() {
+      const p1 = getPhase1State();
+      const master = JSON.parse(localStorage.getItem(MASTER_KEY) || "{}");
+
+      // 1. Process Phase 1 Modules
+      let p1Count = 0;
+      PHASE1_EPS.forEach(epId => {
+        const isDone = !!p1[epId];
+        const row = document.getElementById("row-" + epId);
+        const status = document.getElementById("status-" + epId);
+        const btn = document.getElementById("btn-" + epId);
+
+        if (isDone) {
+          p1Count++;
+          row.classList.add("completed");
+          status.className = "status-badge complete";
+          status.innerText = "Completed ✓";
+          btn.className = "watch-btn watched";
+          btn.innerText = "✓ Done";
+        } else {
+          row.classList.remove("completed");
+          status.className = "status-badge pending";
+          status.innerText = "Pending";
+          btn.className = "watch-btn";
+          btn.innerText = "👁️ Mark Done";
+        }
+      });
+
+      document.getElementById("phase1-badge").innerText = `${p1Count} / 4 Completed`;
+
+      // 2. Phase 1 Milestone Banner
+      const banner = document.getElementById("phase1-milestone-banner");
+      const title = document.getElementById("phase1-milestone-title");
+      const desc = document.getElementById("phase1-milestone-desc");
+      const actions = document.getElementById("phase1-milestone-actions");
+
+      const phase1Unlocked = (p1Count === 4);
+
+      if (phase1Unlocked) {
+        banner.className = "milestone-banner unlocked";
+        title.innerText = "🏆 Phase 1 Foundation Complete! (4 / 4 Ready for Premiere)";
+        desc.innerText = "Your IP plan, Ground Zero hardware, and Git LabOps workflow are locked in. You are ready for bare-metal Proxmox VE 8 on Tuesday, Jan 12 at 9:30 PM EST!";
+        actions.style.display = "flex";
+      } else {
+        banner.className = "milestone-banner";
+        title.innerText = `⏳ Phase 1 in Progress: ${p1Count} / 4 Foundation Modules Done`;
+        desc.innerText = "Watch the trailer and complete Runbooks 0.1 through 0.3 above to prep your workstation before the Jan 12 Live World Premiere.";
+        actions.style.display = "none";
       }
 
-      document.getElementById("stat-completed").innerText = `${completedCount} / 6`;
-      const pct = Math.round((completedCount / 6) * 100);
+      // 3. Stats Calculation
+      let totalCompleted = p1Count;
+      if (master["s0_ep04"] && master["s0_ep04"].completed) {
+        totalCompleted++;
+      }
+      document.getElementById("stat-completed").innerText = `${totalCompleted} / 7`;
+      const pct = Math.round((totalCompleted / 7) * 100);
       document.getElementById("stat-pct").innerText = pct + "%";
     }
 
     function exportMasterPortfolio() {
+      const p1 = getPhase1State();
       const master = JSON.parse(localStorage.getItem(MASTER_KEY) || "{}");
       const payload = {
-        curriculum: "Try-IT Labs Enterprise Cyber Range",
+        curriculum: "Try-IT Labs Season 0 Enterprise IT Homelab",
         institution: "tryitlabs.com",
-        studentPortfolioHash: "CERT_" + Math.random().toString(36).substring(2, 12).toUpperCase(),
         generatedAt: new Date().toISOString(),
         verifiedMilestones: [
-          { episode: "0.1", title: "Enterprise Architecture & Threat Model Blueprint", verified: true },
-          { episode: "0.2", title: "Hardware Sizing & Enterprise Procurement", verified: true },
-          { episode: "0.3", title: "Git & Version Control: Structuring Your Lab Vault", verified: true },
-          { episode: "0.4", title: "Deploying the Hypervisor: Installing Proxmox VE 8.x", verified: master["s0_ep04"] ? master["s0_ep04"].completed : false }
+          { episode: "0.0", title: "Welcome to Try-IT Labs (Season 0 Channel Trailer)", type: "Video", completed: !!p1["s0_ep00"] },
+          { episode: "0.1", title: "Enterprise Subnetting & 5-VLAN Blueprint", type: "Video + Runbook", completed: !!p1["s0_ep01"] },
+          { episode: "0.2", title: "Ground Zero Hardware Sizing & Hardening", type: "Video + Runbook", completed: !!p1["s0_ep02"] },
+          { episode: "0.3", title: "Git Version Control & LabOps Hygiene", type: "Video + Runbook", completed: !!p1["s0_ep03"] },
+          { episode: "0.4", title: "Bare-Metal Proxmox VE 8 Install", type: "Live Build + Runbook", completed: master["s0_ep04"] ? master["s0_ep04"].completed : false }
         ]
       };
 
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "TryIT_Labs_Master_Portfolio.json");
+      downloadAnchor.setAttribute("download", "TryIT_Labs_Season0_Progress.json");
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
+    }
+
+    function importMasterPortfolio(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && data.verifiedMilestones) {
+            const p1 = {};
+            data.verifiedMilestones.forEach(m => {
+              if (m.episode === "0.0") p1["s0_ep00"] = m.completed;
+              if (m.episode === "0.1") p1["s0_ep01"] = m.completed;
+              if (m.episode === "0.2") p1["s0_ep02"] = m.completed;
+              if (m.episode === "0.3") p1["s0_ep03"] = m.completed;
+            });
+            localStorage.setItem(PHASE1_KEY, JSON.stringify(p1));
+            refreshMasterStatus();
+            alert("Master Portfolio imported successfully!");
+          }
+        } catch (err) {
+          alert("Error parsing imported JSON portfolio file.");
+        }
+      };
+      reader.readAsText(file);
     }
   
     function updateClock() {
