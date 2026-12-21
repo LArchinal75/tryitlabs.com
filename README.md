@@ -1,12 +1,21 @@
-# 🌐 tryitlabs.com
+# tryitlabs.com
 
-> **Official web landing for Try-IT Labs (`tryitlabs.com`) by `@APTLee`.**  
-> Let's gain skills and break stuff -- Together!
+Official website and free Season 0 Runbooks hub for **Try-IT Labs** (`https://tryitlabs.com`), hosted by **APTLee**.
 
----
+> Let's gain skills and break stuff together! (Build | Instrument | Break-Fix | Harden)
 
-### 🎙️ Twitch World Premiere: Tuesday, January 5, 2027 @ 9:30 PM EST
-* **Live Broadcast:** [twitch.tv/tryitlabs](https://twitch.tv/tryitlabs)
-* **YouTube:** [@APTLee](https://youtube.com/@APTLee)
-* **X / Twitter:** [@APTLee_](https://x.com/APTLee_)
-* **LinkedIn:** [linkedin.com/in/larchinal](https://www.linkedin.com/in/larchinal)
+## Season 0 Live World Premiere
+- **Date & Time:** Tuesday, January 12, 2027 at 9:30 PM EST
+- **Live Broadcast:** [twitch.tv/tryitlabs](https://twitch.tv/tryitlabs)
+- **Free Runbooks & Curriculum Tracker:** [tryitlabs.com](https://tryitlabs.com)
+
+## Official Channels
+- **Website:** [tryitlabs.com](https://tryitlabs.com)
+- **Twitch:** [twitch.tv/tryitlabs](https://twitch.tv/tryitlabs)
+- **YouTube:** [youtube.com/@tryitlabs](https://www.youtube.com/@tryitlabs)
+- **X:** [x.com/tryitlabs](https://x.com/tryitlabs)
+- **Bluesky:** [bsky.app/profile/tryitlabs.bsky.social](https://bsky.app/profile/tryitlabs.bsky.social)
+- **Mastodon:** [mastodon.social/@tryitlabs](https://mastodon.social/@tryitlabs)
+- **Instagram:** [instagram.com/tryitlabs](https://www.instagram.com/tryitlabs/)
+- **TikTok:** [tiktok.com/@tryitlabs](https://www.tiktok.com/@tryitlabs)
+- **LinkedIn:** [linkedin.com/in/larchinal](https://www.linkedin.com/in/larchinal)
