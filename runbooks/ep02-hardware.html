@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runbook 0.2: Ground Zero Hardware Sizing &amp; Hardening | Try-IT Labs</title>
+  <meta name="description" content="Free Try-IT Labs Season 0 Runbook 0.2: Ground Zero hardware baseline (4 cores, 16-32 GB RAM, 500 GB SSD, 1 Ethernet port), Incremental Lab Pacing, BIOS/disk hardening, and 4-Check Verification.">
+  <link rel="icon" type="image/jpeg" href="/apple-touch-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="runbook.css">
+</head>
+<body>
+  <div class="win-window">
+    <div class="win-titlebar">
+      <span>C:\TRYIT\RUNBOOKS\EP02_HARDWARE.HTM</span>
+      <span>Season 0 | Runbook 0.2</span>
+    </div>
+    <div class="win-toolbar">
+      <div class="toolbar-group">
+        <a href="ep01-subnetting.html" class="win-btn">&lt;- Runbook 0.1</a>
+        <a href="/" class="win-btn">Home</a>
+        <a href="ep03-git-labops.html" class="win-btn">Next: Runbook 0.3 -&gt;</a>
+      </div>
+      <div class="toolbar-group">
+        <a href="02_Tool_Planning_and_Hardware_Sizing.md" download class="win-btn">Download Markdown (.md)</a>
+        <button class="win-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <article class="doc-paper">
+      <div class="meta-strip">
+        <span class="meta-tag">SEASON 0</span>
+        <span class="meta-tag">EPISODE 0.2</span>
+        <span class="meta-tag">CROSS-OS: WINDOWS / MACOS / LINUX</span>
+        <span class="meta-tag">BUILD | INSTRUMENT | BREAK-FIX | HARDEN</span>
+      </div>
+
+      <h1>Runbook 0.2: Tool Planning, Ground Zero Hardware Sizing &amp; Monitoring Footprints</h1>
+      <blockquote>
+        "You do NOT need a $5,000 blinking server rack in your basement to build real enterprise IT infrastructure skills. A homelab is just a flight simulator: start with the computer you already have, only power on the modules you're actively building, and let Proxmox snapshots do the heavy lifting." - APTLee
+      </blockquote>
+
+      <h2>1. The Ground Zero Accessibility Standard (Start With What You Own)</h2>
+      <p>Before buying a single stick of RAM, remember: <strong>you never need 12 VMs running at the exact same time.</strong> In Try-IT Labs, we practice <strong>Incremental Lab Pacing</strong>: running only the 2 to 3 VMs needed for the current module (4 to 8 GB RAM) and using Proxmox snapshots and pause/shutdown when switching labs.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Ground Zero Entry (Start Today)</th><th>Comfort Lab (Upgrade)</th><th>Studio Rig (4K Recording)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CPU</strong></td><td><strong>4 Cores</strong> (existing desktop, mini-PC, or spare laptop with VT-x / AMD-V)</td><td>8-12 Cores (Ryzen 7 / Intel i7 / Mini-PC)</td><td>Dual Xeon / EPYC (Dell PowerEdge)</td></tr>
+            <tr><td><strong>RAM</strong></td><td><strong>16 GB - 32 GB</strong> (run 1 active module at a time: 4-8 GB)</td><td>64 GB DDR4/DDR5</td><td>128 GB+ ECC RAM</td></tr>
+            <tr><td><strong>Storage</strong></td><td><strong>500 GB SSD</strong> (NVMe or SATA SSD)</td><td>1 TB NVMe + 1 TB Backup</td><td>Dual NVMe ZFS Mirror + PBS Node</td></tr>
+            <tr><td><strong>Network</strong></td><td><strong>1 Standard Ethernet Port</strong> (zero physical switch needed)</td><td>1-2 Gigabit Ethernet</td><td>Dual 1GbE / 10GbE NICs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Studio Rig Transparency:</strong> On stream, APTLee runs a Dell PowerEdge server purely as a 4K recording and streaming workstation with extra headroom for running multiple demo environments simultaneously. The <strong>Proxmox VE 8.x</strong> and <strong>pfSense</strong> software running on screen is 100% identical to what runs on a used Mini-PC or spare 4-core desktop.
+      </div>
+
+      <h2>2. Incremental Lab Pacing (Fitting an Enterprise Lab in 16 GB RAM)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Active Lab Module</th><th>VMs Powered On</th><th>Total RAM Needed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Module A: Networking &amp; Firewall</strong> (Ep 0.5)</td><td>pfSense (2 GB) + 1 Ubuntu Test VM (1 GB)</td><td><strong>~3 GB</strong></td></tr>
+            <tr><td><strong>Module B: Active Directory Lab</strong></td><td>pfSense (2 GB) + Windows DC (4 GB) + Win 11 Client (4 GB)</td><td><strong>~10 GB</strong></td></tr>
+            <tr><td><strong>Module C: Monitoring &amp; Telemetry</strong> (VLAN 20)</td><td>pfSense (2 GB) + Log/Metrics Stack (6-8 GB) + 1 Client VM (2-4 GB)</td><td><strong>~10-14 GB</strong></td></tr>
+            <tr><td><strong>Module D: Isolated Test Sandbox</strong> (VLAN 50)</td><td>pfSense (2 GB) + 1-2 Ephemeral Break-Fix VMs (4-6 GB)</td><td><strong>~6-8 GB</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Two Classic Virtualization Gotchas</h2>
+      <ul>
+        <li><strong>Over-Allocating vCPUs (CPU Ready Wait Time):</strong> Assigning 8 vCPUs to every VM on an 8-core host forces the hypervisor to wait until all 8 physical cores are idle at once. Give utility VMs (pfSense, Ubuntu, AD DC) <strong>2 vCPUs</strong> and heavy monitoring nodes <strong>4 vCPUs</strong>.</li>
+        <li><strong>Running Active VMs on Spinning Mechanical HDDs:</strong> Spinning hard drives deliver roughly 100 random 4K IOPS vs. 50,000+ IOPS on a basic SSD/NVMe. Always put active VM disks on an <strong>SSD/NVMe</strong> and save mechanical drives for cold backups.</li>
+      </ul>
+
+      <h2>4. Hardening (Lock It Down - Production Mindset)</h2>
+      <ol>
+        <li><strong>Lock Down UEFI/BIOS &amp; Disable Unused Boot Devices Post-Install:</strong> Set a UEFI/BIOS Admin Password (stored in your password manager), put your internal SSD as Boot Option #1 after installing Proxmox, and disable USB/PXE auto-boot.</li>
+        <li><strong>Enable Hardware Memory Isolation (VT-d / AMD-Vi IOMMU):</strong> Enable <code>VT-d</code> (Intel) or <code>AMD-Vi / IOMMU</code> (AMD) alongside <code>VT-x / SVM</code> in firmware to enforce hardware memory boundaries between VMs and the host.</li>
+        <li><strong>Isolate Out-of-Band Management (iDRAC / iLO / IPMI):</strong> If using a used enterprise server, immediately change default factory credentials, disable legacy Telnet/SNMPv1-v2, and place the management port strictly on <code>VLAN 10 (10.10.10.0/24)</code>.</li>
+        <li><strong>Encrypt Your Admin Workstation Disk (BitLocker / FileVault / LUKS):</strong> Protect the laptop holding your SSH keys, configs, and backups.</li>
+      </ol>
+
+      <div class="code-block">
+        <div class="code-header"><span>Verify Admin Workstation Disk Encryption (Windows / macOS / Linux)</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Windows (PowerShell Administrator):
+Get-BitLockerVolume -MountPoint C: | Select-Object MountPoint, ProtectionStatus, EncryptionPercentage
+
+# macOS (Terminal):
+fdesetup status
+
+# Linux (Terminal):
+lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT | grep -E "crypt|NAME"</code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>Lab vs. Production Callout:</strong> Every control above applies right now to your physical host and admin workstation. If you are starting on a Ground Zero consumer desktop, laptop, or mini-PC without iDRAC/iLO, simply skip Control 3 (you already have a smaller attack surface!).
+      </div>
+
+      <h2>5. 4-Check Lab Verification (Trust, But Verify)</h2>
+
+      <div class="check-card">
+        <h3>Check 1: Verify CPU Core Count (&gt;= 4 Cores)</h3>
+        <p><strong>What You're Verifying:</strong> Your lab machine meets the 4-core Ground Zero baseline.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>$c=(Get-CimInstance Win32_Processor).NumberOfCores; if ($c -ge 4) { "[PASS] $c CPU cores detected" } else { "[FAIL] Only $c cores" }</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>c=$(sysctl -n hw.physicalcpu); [ "$c" -ge 4 ] && echo "[PASS] $c CPU cores detected" || echo "[FAIL] Only $c cores"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>c=$(nproc); [ "$c" -ge 4 ] && echo "[PASS] $c CPU threads detected" || echo "[FAIL] Only $c threads"</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Queries your OS hardware counter and checks whether your CPU meets or exceeds 4 cores (<code>-ge 4</code>).</p>
+        <p><strong>Expected Output ([PASS]):</strong> <code>[PASS] 4</code> (or higher) <code>CPU cores detected</code>.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 2: Verify Total Physical RAM (&gt;= 16 GB)</h3>
+        <p><strong>What You're Verifying:</strong> Your host has at least 16 GB of RAM for incremental lab modules.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>$r=[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB); if ($r -ge 16) { "[PASS] ${r}GB RAM detected" } else { "[FAIL] Only ${r}GB RAM" }</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>r=$(( $(sysctl -n hw.memsize) / 1073741824 )); [ "$r" -ge 16 ] && echo "[PASS] ${r}GB RAM detected" || echo "[FAIL] Only ${r}GB RAM"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>r=$(free -g | awk '/^Mem:/{print $2}'); [ "$r" -ge 15 ] && echo "[PASS] ~${r}GB RAM detected" || echo "[FAIL] Only ${r}GB RAM"</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Reads total installed physical memory, converts bytes to gigabytes, and verifies it meets the 16 GB floor.</p>
+        <p><strong>Expected Output ([PASS]):</strong> <code>[PASS] 16GB RAM detected</code> (or higher).</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 3: Verify Hardware Virtualization Support (VT-x / AMD-V)</h3>
+        <p><strong>What You're Verifying:</strong> CPU hardware-assisted virtualization is enabled for KVM virtual machines.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Get-CimInstance Win32_Processor | Select-Object Name, VirtualizationFirmwareEnabled</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>sysctl -n kern.hv_support | grep -q "^1$" && echo "[PASS] Hardware Hypervisor framework supported" || echo "[FAIL] Virtualization not supported"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>grep -cE '(vmx|svm)' /proc/cpuinfo | awk '{if($1>0) print "[PASS] VT-x/AMD-V flags present on "$1" threads"; else print "[FAIL] Virtualization disabled"}'</code></pre>
+        </div>
+        <p><strong>Expected Output ([PASS]):</strong> <code>VirtualizationFirmwareEnabled : True</code> (Windows) or <code>[PASS]</code> (macOS/Linux).</p>
+        <p><strong>If It Fails ([BREAK-FIX]):</strong> Reboot into BIOS/UEFI (<code>F2</code> / <code>Del</code> / <code>F10</code>) and enable Intel VT-x or AMD SVM Mode.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 4: Verify SSD Storage &amp; Wired Ethernet Adapter</h3>
+        <p><strong>What You're Verifying:</strong> Solid-state storage (not a spinning HDD) and a working Ethernet port.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, @{N='SizeGB';E={[math]::Round($_.Size/1GB,0)}}; Get-NetAdapter | Where-Object {$_.Status -eq 'Up'} | Select-Object Name, LinkSpeed</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>diskutil info / | grep -E "Solid State|Disk Size|Container Free Space"; networksetup -listallhardwareports | grep -A 1 "Ethernet"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>lsblk -d -o NAME,ROTA,SIZE,MODEL && ip -br link show</code></pre>
+        </div>
+        <p><strong>Expected Output ([PASS]):</strong> Confirms SSD storage (<code>MediaType: SSD</code> / <code>Solid State: Yes</code> / <code>ROTA: 0</code>) and an Ethernet adapter (or USB-to-Ethernet dongle).</p>
+      </div>
+
+      <div class="nav-footer">
+        <a href="ep01-subnetting.html" class="win-btn">&lt;- Prev: Runbook 0.1</a>
+        <a href="ep03-git-labops.html" class="win-btn">Next: Runbook 0.3 (Git &amp; LabOps) -&gt;</a>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.closest('.code-block').querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

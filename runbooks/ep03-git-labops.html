@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runbook 0.3: Git Version Control &amp; LabOps Hygiene | Try-IT Labs</title>
+  <meta name="description" content="Free Try-IT Labs Season 0 Runbook 0.3: Ed25519 SSH keys, Master .gitignore, detect-secrets pre-commit hooks, signed Git commits, and 4-Check LabOps Verification.">
+  <link rel="icon" type="image/jpeg" href="/apple-touch-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="runbook.css">
+</head>
+<body>
+  <div class="win-window">
+    <div class="win-titlebar">
+      <span>C:\TRYIT\RUNBOOKS\EP03_GIT_LABOPS.HTM</span>
+      <span>Season 0 | Runbook 0.3</span>
+    </div>
+    <div class="win-toolbar">
+      <div class="toolbar-group">
+        <a href="ep02-hardware.html" class="win-btn">&lt;- Runbook 0.2</a>
+        <a href="/" class="win-btn">Home</a>
+      </div>
+      <div class="toolbar-group">
+        <a href="03_Git_Version_Control_and_LabOps.md" download class="win-btn">Download Markdown (.md)</a>
+        <button class="win-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <article class="doc-paper">
+      <div class="meta-strip">
+        <span class="meta-tag">SEASON 0</span>
+        <span class="meta-tag">EPISODE 0.3</span>
+        <span class="meta-tag">CROSS-OS: WINDOWS / MACOS / LINUX</span>
+        <span class="meta-tag">BUILD | INSTRUMENT | BREAK-FIX | HARDEN</span>
+      </div>
+
+      <h1>Runbook 0.3: Git Version Control and LabOps Hygiene</h1>
+      <blockquote>
+        "In enterprise IT infrastructure, if your configs aren't defined in version control, you don't have a repeatable lab, you have a guessing game. Commit your configurations, protect your secrets, and keep your main branch clean." - APTLee
+      </blockquote>
+
+      <h2>1. Why Git Matters (Ground Zero Analogy)</h2>
+      <p>Think of <strong>Git</strong> as a <strong>Time Machine for your lab's configuration files</strong>. It gives you immutable audit trails, 2-second rollback when an experiment breaks, and complete reproducibility across Windows, macOS, and Linux.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>Install Git (Windows / macOS / Linux)</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Windows (PowerShell):
+winget install --id Git.Git -e --source winget
+
+# macOS (Terminal):
+brew install git
+
+# Linux (Ubuntu/Debian):
+sudo apt update && sudo apt install -y git</code></pre>
+      </div>
+
+      <h2>2. Modern SSH Key Hygiene: Ed25519 Authentication</h2>
+      <p>Skip legacy RSA keys and plaintext passwords. Standardize on elliptic-curve <strong>Ed25519</strong> keys with owner-only private key permissions:</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>Windows (PowerShell Built-In OpenSSH)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>New-Item -ItemType Directory -Path "$env:USERPROFILE\.ssh" -Force | Out-Null
+ssh-keygen -t ed25519 -a 100 -C "labops@tryitlabs.local" -f "$env:USERPROFILE\.ssh\id_ed25519_tryitlabs"
+icacls "$env:USERPROFILE\.ssh\id_ed25519_tryitlabs" /inheritance:r /grant:r "$($env:USERNAME):(R)"</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>macOS &amp; Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>mkdir -p ~/.ssh
+ssh-keygen -t ed25519 -a 100 -C "labops@tryitlabs.local" -f ~/.ssh/id_ed25519_tryitlabs
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ed25519_tryitlabs
+chmod 644 ~/.ssh/id_ed25519_tryitlabs.pub</code></pre>
+      </div>
+
+      <h2>3. The Master Enterprise Lab .gitignore Standard</h2>
+      <p>Save this as <code>.gitignore</code> in the root of your lab repository so private keys, API tokens, Terraform state, and multi-gigabyte ISOs can never accidentally be staged:</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>.gitignore (Save in Repo Root)</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Sensitive Credentials &amp; Secrets
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.enc
+id_rsa*
+id_ed25519*
+*.env
+*.env.local
+.vault-pass
+secrets.yaml
+vault_secret.txt
+
+# Virtualization, Disk Images &amp; Memory Dumps
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.img
+*.raw
+*.dmp
+
+# Network Captures &amp; Telemetry
+*.pcap
+*.pcapng
+/logs/
+/telemetry/raw/
+
+# Terraform &amp; VM State
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+
+# OS &amp; IDE Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/</code></pre>
+      </div>
+
+      <h2>4. Automated Pre-Commit Secret Scanning (detect-secrets)</h2>
+      <div class="code-block">
+        <div class="code-header"><span>macOS &amp; Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>python3 -m pip install detect-secrets
+detect-secrets scan &gt; .secrets.baseline
+cat &lt;&lt; 'EOF' &gt; .git/hooks/pre-commit
+#!/usr/bin/env bash
+detect-secrets-hook --baseline .secrets.baseline "$@"
+EOF
+chmod +x .git/hooks/pre-commit</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>python -m pip install detect-secrets
+detect-secrets scan | Out-File -Encoding utf8 .secrets.baseline
+@'
+#!/usr/bin/env sh
+detect-secrets-hook --baseline .secrets.baseline "$@"
+'@ | Set-Content -Path ".git/hooks/pre-commit" -NoNewline -Encoding ascii</code></pre>
+      </div>
+
+      <h2>5. Hardening (Lock It Down - Production Mindset)</h2>
+      <ol>
+        <li><strong>Sign Every Git Commit With Your Ed25519 SSH Key:</strong> Adds a cryptographic <code>Verified</code> badge on GitHub so nobody can spoof your commit identity.</li>
+        <li><strong>Enable GitHub Secret Scanning, Push Protection &amp; Branch Protection:</strong> Server-side airbag on <code>main</code> blocking leaked tokens and accidental force-pushes.</li>
+        <li><strong>Use Time-Limited ssh-agent Sessions (<code>ssh-add -t 3600</code>):</strong> Automatically clears decrypted keys from memory after 60 minutes instead of leaving them unlocked indefinitely.</li>
+        <li><strong>Strict Repo Isolation (Never Clone LabOps Into VLAN 50):</strong> Never clone your private LabOps repo or forward your SSH agent (<code>ForwardAgent no</code>) into an Isolated Test Sandbox VM.</li>
+      </ol>
+
+      <div class="code-block">
+        <div class="code-header"><span>Hardening Control 1 - Enable Ed25519 SSH Commit Signing (All OS)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519_tryitlabs.pub
+git config --global commit.gpgsign true
+git config --global --get-regexp "gpg\.format|user\.signingkey|commit\.gpgsign"</code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>Lab vs. Production Callout:</strong> All four Git &amp; LabOps hardening controls apply 100% identically in both your homelab and enterprise production. Never weaken secrets hygiene, SSH key permissions, or repo boundaries for lab convenience.
+      </div>
+
+      <h2>6. 4-Check Lab Verification (Trust, But Verify)</h2>
+
+      <div class="check-card">
+        <h3>Check 1: Verify Git Installation &amp; Author Identity</h3>
+        <div class="code-block">
+          <div class="code-header"><span>Windows / macOS / Linux</span><button class="copy-btn">Copy</button></div>
+          <pre><code>git --version && git config --get user.name && git config --get user.email</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Confirms Git is installed on your PATH and prints the author name and email stamped onto every commit.</p>
+        <p><strong>Expected Output ([PASS]):</strong> Prints <code>git version 2.x.x</code>, your name, and your email.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 2: Verify Ed25519 SSH Key Permissions &amp; GitHub Handshake</h3>
+        <div class="code-block">
+          <div class="code-header"><span>macOS &amp; Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>ls -la ~/.ssh/id_ed25519_tryitlabs && ssh -T -i ~/.ssh/id_ed25519_tryitlabs git@github.com</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Test-Path "$env:USERPROFILE\.ssh\id_ed25519_tryitlabs"; ssh -T -i "$env:USERPROFILE\.ssh\id_ed25519_tryitlabs" git@github.com</code></pre>
+        </div>
+        <p><strong>Expected Output ([PASS]):</strong> Confirms owner-only key permissions and prints <code>Hi &lt;YourUsername&gt;! You've successfully authenticated</code>.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 3: Verify .gitignore Actively Blocks Secrets &amp; Binaries</h3>
+        <div class="code-block">
+          <div class="code-header"><span>Windows / macOS / Linux (Run Inside Your Lab Repo)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>git check-ignore -v terraform.tfvars id_ed25519_test sample.exe PBS-Storage.enc</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Tests four high-risk filenames against your <code>.gitignore</code> rules without needing the files to exist.</p>
+        <p><strong>Expected Output ([PASS]):</strong> Prints 4 matching <code>.gitignore</code> lines covering all four filenames.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 4: Verify Pre-Commit Secret Scanner (detect-secrets)</h3>
+        <div class="code-block">
+          <div class="code-header"><span>macOS &amp; Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>detect-secrets --version && ls -la .secrets.baseline .git/hooks/pre-commit</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>detect-secrets --version; Test-Path .secrets.baseline; Test-Path .git\hooks\pre-commit</code></pre>
+        </div>
+        <p><strong>Expected Output ([PASS]):</strong> Prints the <code>detect-secrets</code> version and confirms both <code>.secrets.baseline</code> and executable <code>.git/hooks/pre-commit</code> exist.</p>
+      </div>
+
+      <div class="nav-footer">
+        <a href="ep02-hardware.html" class="win-btn">&lt;- Prev: Runbook 0.2</a>
+        <a href="/" class="win-btn">Back to tryitlabs.com Home</a>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.closest('.code-block').querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

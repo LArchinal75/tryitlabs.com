@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runbook 0.1: Enterprise Subnetting &amp; 5-VLAN Blueprint | Try-IT Labs</title>
+  <meta name="description" content="Free Try-IT Labs Season 0 Runbook 0.1: Plain-English /24 subnetting, 5 software-defined VLANs inside 10.0.0.0/8, Day-1 network hardening, and 4-Check Lab Verification.">
+  <link rel="icon" type="image/jpeg" href="/apple-touch-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="runbook.css">
+</head>
+<body>
+  <div class="win-window">
+    <div class="win-titlebar">
+      <span>C:\TRYIT\RUNBOOKS\EP01_SUBNETTING.HTM</span>
+      <span>Season 0 | Runbook 0.1</span>
+    </div>
+    <div class="win-toolbar">
+      <div class="toolbar-group">
+        <a href="/" class="win-btn">&lt;- Back to tryitlabs.com</a>
+        <a href="ep02-hardware.html" class="win-btn">Next: Runbook 0.2 -&gt;</a>
+      </div>
+      <div class="toolbar-group">
+        <a href="01_Enterprise_Subnetting_and_CIDRs.md" download class="win-btn">Download Markdown (.md)</a>
+        <button class="win-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <article class="doc-paper">
+      <div class="meta-strip">
+        <span class="meta-tag">SEASON 0</span>
+        <span class="meta-tag">EPISODE 0.1</span>
+        <span class="meta-tag">CROSS-OS: WINDOWS / MACOS / LINUX</span>
+        <span class="meta-tag">BUILD | INSTRUMENT | BREAK-FIX | HARDEN</span>
+      </div>
+
+      <h1>Runbook 0.1: Enterprise Subnetting, CIDR Math, and IP Allocation</h1>
+      <blockquote>
+        "In enterprise IT infrastructure, you cannot secure what you cannot route, and you cannot isolate what you accidentally bridged into the same broadcast domain." - APTLee
+      </blockquote>
+
+      <h2>1. Architectural Overview &amp; Ground Zero Analogy</h2>
+      <p>Think of a <strong>VLAN (Virtual Local Area Network)</strong> like <strong>soundproof apartment walls</strong> inside one physical building, and think of a <strong>subnet (/24)</strong> like the floor and room numbering scheme. Even though all of your virtual machines run on the exact same computer (your Proxmox hypervisor), VLANs and subnets guarantee that an experimental test VM on Floor 50 can never casually walk through the hallway into your corporate servers on Floor 30 or your management desk on Floor 10.</p>
+      <p>In Season 0 of Try-IT Labs, our entire 100% software-defined enterprise lab operates inside the RFC 1918 private block <code>10.0.0.0/8</code>, partitioned into five isolated <code>/24</code> network zones (zero physical managed switch required):</p>
+      <ul>
+        <li><strong>Subnet Mask:</strong> <code>255.255.255.0</code> (24 network bits, 8 host bits)</li>
+        <li><strong>Total Host IPs per VLAN:</strong> 256 (<strong>254 usable</strong>)</li>
+        <li><code>.0</code> = Subnet Network ID (the street name) | <code>.255</code> = Broadcast Address (the building intercom)</li>
+      </ul>
+
+      <h2>2. Standardized IP Allocation Tiers (Across All VLANs)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>IP Range</th><th>Allocation Type</th><th>Purpose &amp; Assignment</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.1</code></td><td>Default Gateway</td><td>Virtual interface IP configured on pfSense (<code>vtnet1.X</code>)</td></tr>
+            <tr><td><code>.2 - .9</code></td><td>Core Infrastructure</td><td>Secondary gateways, VIPs, infrastructure appliances</td></tr>
+            <tr><td><code>.10 - .29</code></td><td>Critical Servers / DCs</td><td>Log &amp; Metrics Stack (<code>10.20.20.10</code>), Active Directory DC (<code>10.30.30.10</code>)</td></tr>
+            <tr><td><code>.30 - .99</code></td><td>Application &amp; Utility</td><td>Linux endpoints, reverse proxies, collectors, staging services</td></tr>
+            <tr><td><code>.100 - .199</code></td><td>Dynamic DHCP / Hosts</td><td>Hypervisor Mgmt (<code>10.10.10.100</code>), dynamic workstations, ephemeral test VMs</td></tr>
+            <tr><td><code>.200 - .249</code></td><td>Backup &amp; Expansion</td><td>Proxmox Backup Server (<code>10.10.10.200</code>), lab expansion</td></tr>
+            <tr><td><code>.250 - .254</code></td><td>Diagnostic Probes</td><td>Jump boxes, packet capture taps, temporary debug nodes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Master Enterprise Lab IPAM Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>VLAN</th><th>Subnet CIDR</th><th>Gateway</th><th>DHCP Scope</th><th>Operational Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>VLAN 10</strong></td><td><code>10.10.10.0/24</code></td><td><code>10.10.10.1</code></td><td>Static Only</td><td><strong>Management Plane:</strong> Proxmox WebGUI (<code>10.10.10.100:8006</code>), pfSense Admin, PBS (<code>.200</code>)</td></tr>
+            <tr><td><strong>VLAN 20</strong></td><td><code>10.20.20.0/24</code></td><td><code>10.20.20.1</code></td><td>Static Only</td><td><strong>Monitoring &amp; Telemetry:</strong> Centralized logging, health metrics, and dashboards</td></tr>
+            <tr><td><strong>VLAN 30</strong></td><td><code>10.30.30.0/24</code></td><td><code>10.30.30.1</code></td><td><code>.100 - .199</code></td><td><strong>Corporate Active Directory:</strong> Windows Server 2022 DC (<code>.10</code>), Win 11 &amp; Ubuntu clients</td></tr>
+            <tr><td><strong>VLAN 40</strong></td><td><code>10.40.40.0/24</code></td><td><code>10.40.40.1</code></td><td>Static Only</td><td><strong>DMZ Services:</strong> Reverse proxies, edge web services, and staging apps</td></tr>
+            <tr><td><strong>VLAN 50</strong></td><td><code>10.50.50.0/24</code></td><td><code>10.50.50.1</code></td><td><code>.100 - .150</code></td><td><strong>Isolated Test Sandbox:</strong> Break-fix &amp; experimental VMs. <strong>Strict Air-Gapped Egress (No Internet, No Lateral Movement).</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Network Inspection Across All Operating Systems</h2>
+
+      <div class="code-block">
+        <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>Get-NetIPAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress, PrefixLength
+Get-NetRoute -DestinationPrefix "0.0.0.0/0" | Select-Object InterfaceAlias, NextHop</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>ifconfig | grep -E "^[a-z0-9]+:|inet "
+netstat -rn -f inet | grep -E "Destination|default"</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>ip -4 -br addr show && ip route show</code></pre>
+      </div>
+
+      <h2>5. Hardening (Lock It Down - Production Mindset)</h2>
+      <p>Good IPAM and subnetting are the first brick of our <strong>Harden</strong> stage. Apply these four network-layer hygiene controls from Day 1:</p>
+      <ol>
+        <li><strong>Disable Dynamic DHCP on Management (VLAN 10) &amp; Monitoring (VLAN 20):</strong> Leaving open DHCP on core admin floors is like leaving unlocked spare keys at a bank vault desk. Keep VLAN 10 and VLAN 20 static-only (or enable "Deny unknown clients" on DHCP reservations in pfSense).</li>
+        <li><strong>Disable Legacy Broadcast Name Resolution (LLMNR &amp; NetBIOS):</strong> Stop Windows endpoints from broadcasting unauthenticated name queries across the subnet.</li>
+        <li><strong>Disable Unmanaged IPv6 on IPv4-Only Lab Interfaces:</strong> Prevents silent IPv6 router advertisements from bypassing your IPv4 firewall rules or breaking DNS troubleshooting.</li>
+        <li><strong>Enforce Strict VLAN 50 Air-Gap From Day 1:</strong> Assign VLAN 50 its own dedicated interface (<code>vtnet1.50</code>) with zero WAN allow rules and an explicit top-level Block &amp; Log rule to all RFC 1918 private blocks (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>).</li>
+      </ol>
+
+      <div class="code-block">
+        <div class="code-header"><span>Hardening Control 2 - Disable LLMNR (Windows PowerShell Administrator)</span><button class="copy-btn">Copy</button></div>
+        <pre><code>New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" -Force | Out-Null
+New-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" -Name "EnableMulticast" -Value 0 -PropertyType DWord -Force
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" -Name "EnableMulticast"</code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>Lab vs. Production Callout:</strong> We harden immediately on <code>VLAN 10 (Management)</code>, <code>VLAN 20 (Monitoring)</code>, and <code>VLAN 50 (Test Sandbox)</code>. Never weaken your management plane or sandbox containment. On <code>VLAN 30 (Corporate AD)</code>, we can toggle individual settings during dedicated break-fix episodes to inspect real network behavior, and in production you should deploy Control 2 via Domain GPO across every Windows workstation.
+      </div>
+
+      <h2>6. 4-Check Lab Verification (Trust, But Verify)</h2>
+
+      <div class="check-card">
+        <h3>Check 1: Inspect Your Local Workstation Subnet &amp; Default Gateway</h3>
+        <p><strong>What You're Verifying:</strong> Your home network's IP range (usually <code>192.168.x.x</code>) does not collide with Try-IT Labs' <code>10.10.10.0/24 - 10.50.50.0/24</code> subnets.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4Address, IPv4DefaultGateway</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>ipconfig getifaddr en0; netstat -rn -f inet | grep "^default"</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>ip -4 -br addr show && ip route show default</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Queries your active network adapter and prints your workstation's IPv4 address alongside your home router's default gateway.</p>
+        <p><strong>Expected Output ([PASS]):</strong> Prints your home IP (e.g., <code>192.168.1.x</code>) and confirms zero overlap with <code>10.10 - 10.50</code>.</p>
+        <p><strong>If It Fails ([BREAK-FIX]):</strong> If your home router already uses <code>10.10.10.0/24</code>, shift your lab block consistently (e.g., <code>10.110.x.0/24</code>) before deploying pfSense.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 2: Validate All 5 Segmented /24 Subnets with Python</h3>
+        <p><strong>What You're Verifying:</strong> Programmatic proof of exact usable host counts (254), default gateways (<code>.1</code>), and broadcast addresses (<code>.255</code>).</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows / macOS / Linux (use python on Windows if python3 is not aliased)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>python3 -c "import ipaddress; nets=[ipaddress.ip_network(c) for c in ['10.10.10.0/24','10.20.20.0/24','10.30.30.0/24','10.40.40.0/24','10.50.50.0/24']]; [print(f'[PASS] {n} | hosts={n.num_addresses-2} | gw={list(n.hosts())[0]} | bcast={n.broadcast_address}') for n in nets]"</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Uses Python's built-in <code>ipaddress</code> module to calculate exact usable host counts, first host gateways, and broadcast boundaries for all five VLANs.</p>
+        <p><strong>Expected Output ([PASS]):</strong> Five <code>[PASS]</code> lines showing <code>hosts=254</code> and gateways <code>10.10.10.1</code> through <code>10.50.50.1</code>.</p>
+        <p><strong>If It Fails ([BREAK-FIX]):</strong> Install Python 3 (<code>winget install Python.Python.3.12</code> on Windows, <code>brew install python</code> on macOS, or <code>sudo apt install python3</code> on Linux) and re-run.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 3: Verify Gateway &amp; DNS Resolver Reachability</h3>
+        <p><strong>What You're Verifying:</strong> Outbound Layer-3 routing and DNS name resolution work cleanly on your workstation.</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows (PowerShell)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Test-Connection -ComputerName 1.1.1.1 -Count 2 -Quiet; Resolve-DnsName tryitlabs.com -Type A</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span>macOS &amp; Linux (Terminal)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>ping -c 2 1.1.1.1 && nslookup tryitlabs.com</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Sends 2 ICMP echo packets to Cloudflare (<code>1.1.1.1</code>) to verify IP routing, then queries your DNS resolver for <code>tryitlabs.com</code>.</p>
+        <p><strong>Expected Output ([PASS]):</strong> Ping succeeds with <code>0% packet loss</code> (or <code>True</code>) and DNS returns valid IPv4 address records.</p>
+        <p><strong>If It Fails ([BREAK-FIX]):</strong> Verify your Wi-Fi/Ethernet link, VPN split-tunnel rules, or local firewall settings.</p>
+      </div>
+
+      <div class="check-card">
+        <h3>Check 4: Confirm Static vs. DHCP Pool Separation (Zero Overlap Audit)</h3>
+        <p><strong>What You're Verifying:</strong> Critical static server octets (<code>.1</code>, <code>.10</code>, <code>.25</code>, <code>.50</code>) sit completely outside the dynamic DHCP pool (<code>.100 - .199</code>).</p>
+        <div class="code-block">
+          <div class="code-header"><span>Windows / macOS / Linux</span><button class="copy-btn">Copy</button></div>
+          <pre><code>python3 -c "statics=[1,10,25,50]; dhcp=range(100,200); overlap=[x for x in statics if x in dhcp]; assert not overlap, f'Overlap: {overlap}'; print('[PASS] Zero overlap between static infrastructure (.1-.99) and DHCP pool (.100-.199)')"</code></pre>
+        </div>
+        <p><strong>What This Command Does:</strong> Tests every planned static host octet against the DHCP pool range and fails immediately via <code>assert</code> if any address overlaps.</p>
+        <p><strong>Expected Output ([PASS]):</strong> <code>[PASS] Zero overlap between static infrastructure (.1-.99) and DHCP pool (.100-.199)</code>.</p>
+        <p><strong>If It Fails ([BREAK-FIX]):</strong> Keep all static servers in <code>.10 - .99</code> and dynamic DHCP pools strictly in <code>.100 - .199</code>.</p>
+      </div>
+
+      <div class="nav-footer">
+        <a href="/" class="win-btn">&lt;- tryitlabs.com Home</a>
+        <a href="ep02-hardware.html" class="win-btn">Next: Runbook 0.2 (Hardware Sizing) -&gt;</a>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.closest('.code-block').querySelector('pre code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

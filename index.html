@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Try-IT Labs with APTLee // Enterprise Homelab, SIEM & Backup Architecture</title>
+  <title>Try-IT Labs with APTLee // Enterprise IT Homelab, Proxmox VE &amp; 5-VLAN Architecture</title>
   
   <!-- Primary SEO Meta Tags -->
-    <meta name="title" content="Try-IT Labs with APTLee // Enterprise Homelab, SIEM & Backup Architecture">
-    <meta name="description" content="Try-IT Labs with APTLee: Building an enterprise bare-metal homelab live on Twitch. Hands-on Proxmox VE clustering, SIEM log telemetry, ZFS data backups & disaster recovery, pfSense network zones, and infrastructure automation.">
-    <meta name="keywords" content="Try-IT Labs, APTLee, Enterprise Homelab, Proxmox VE, SIEM, Data Backups, Disaster Recovery, ZFS, pfSense, Network Segmentation, Subnetting, Bare Metal, Sysmon, Auditd, Infrastructure as Code, Terraform, Twitch Stream">
+    <meta name="title" content="Try-IT Labs with APTLee // Enterprise IT Homelab, Proxmox VE &amp; 5-VLAN Architecture">
+    <meta name="description" content="Try-IT Labs with APTLee: Building a 100% software-defined enterprise IT homelab live on Twitch. Hands-on Proxmox VE, virtual pfSense 5-VLAN networking, Active Directory, monitoring, automation, and backups with free step-by-step runbooks.">
+    <meta name="keywords" content="Try-IT Labs, APTLee, Enterprise IT Homelab, Proxmox VE, pfSense, VLANs, Network Segmentation, Subnetting, Bare Metal, Active Directory, Monitoring, Backups, Infrastructure as Code, Twitch Stream">
     <meta name="author" content="APTLee">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://tryitlabs.com/">
@@ -21,8 +21,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tryitlabs.com/">
     <meta property="og:site_name" content="Try-IT Labs">
-    <meta property="og:title" content="Try-IT Labs with APTLee // Let's gain skills and break stuff — together!">
-    <meta property="og:description" content="Building an enterprise bare-metal homelab live on Twitch. Proxmox VE clustering, SIEM log telemetry, ZFS data backups & disaster recovery, and pfSense network architecture. World Premiere: Jan 12, 2027 @ 9:30 PM EST.">
+    <meta property="og:title" content="Try-IT Labs with APTLee // Let's gain skills and break stuff together!">
+    <meta property="og:description" content="Building a 100% software-defined enterprise IT homelab live on Twitch. Proxmox VE, virtual pfSense 5-VLAN networking, Active Directory, monitoring, and backups. World Premiere: Jan 12, 2027 at 9:30 PM EST.">
     <meta property="og:image" content="https://tryitlabs.com/og-image.jpg">
     <meta property="og:image:width" content="2560">
     <meta property="og:image:height" content="1440">
@@ -34,7 +34,7 @@
     <meta name="twitter:creator" content="@tryitlabs">
     <meta name="twitter:url" content="https://tryitlabs.com/">
     <meta name="twitter:title" content="Try-IT Labs with APTLee">
-    <meta name="twitter:description" content="Building an enterprise bare-metal homelab live on Twitch. Proxmox VE, SIEM telemetry, ZFS data backups, and network architecture. Let's gain skills and break stuff — together!">
+    <meta name="twitter:description" content="Building a 100% software-defined enterprise IT homelab live on Twitch. Proxmox VE, virtual pfSense 5-VLANs, Active Directory, monitoring, and backups. Free step-by-step runbooks included.">
     <meta name="twitter:image" content="https://tryitlabs.com/og-image.jpg">
 
     <!-- Schema.org Structured Data (JSON-LD) for Search Engines -->
@@ -47,7 +47,7 @@
           "@id": "https://tryitlabs.com/#website",
           "url": "https://tryitlabs.com/",
           "name": "Try-IT Labs with APTLee",
-          "description": "Enterprise bare-metal homelab, SIEM telemetry, Proxmox VE clustering, and data backup architectures built live in public.",
+          "description": "100% software-defined enterprise bare-metal homelab, Proxmox VE, pfSense 5-VLAN architecture, monitoring, and backups built live in public.",
           "publisher": {
             "@id": "https://tryitlabs.com/#organization"
           }
@@ -60,15 +60,17 @@
           "logo": "https://tryitlabs.com/apple-touch-icon.jpg",
           "sameAs": [
             "https://twitch.tv/tryitlabs",
-            "https://youtube.com/@APTLee",
+            "https://www.youtube.com/@tryitlabs",
             "https://x.com/tryitlabs",
-            "https://www.linkedin.com/in/larchinal"
+            "https://www.linkedin.com/in/larchinal",
+            "https://bsky.app/profile/tryitlabs.bsky.social",
+            "https://mastodon.social/@tryitlabs"
           ]
         },
         {
           "@type": "BroadcastEvent",
           "name": "Try-IT Labs Live World Premiere",
-          "description": "Inaugural live stream building an enterprise bare-metal homelab, Proxmox VE cluster, SIEM telemetry, and data backups from scratch.",
+          "description": "Inaugural live stream building a 100% software-defined enterprise bare-metal homelab with Proxmox VE 8, pfSense 5-VLANs, monitoring, and backups from scratch.",
           "startDate": "2027-01-12T21:30:00-05:00",
           "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
           "eventStatus": "https://schema.org/EventScheduled",
@@ -361,6 +363,59 @@
       margin-top: 8px;
     }
 
+    .runbooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .runbook-card {
+      background: #ffffff;
+      border-top: 2px solid var(--win-black);
+      border-left: 2px solid var(--win-black);
+      border-right: 2px solid var(--win-white);
+      border-bottom: 2px solid var(--win-white);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .runbook-ep {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #000080;
+    }
+
+    .runbook-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.35;
+    }
+
+    .runbook-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .runbook-actions .win-btn {
+      padding: 3px 9px;
+      font-size: 11px;
+    }
+
+    .runbook-note {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: #333333;
+      margin-top: 10px;
+    }
+
     /* Windows 95 Bottom Taskbar */
     .taskbar {
       background: var(--win-gray);
@@ -459,10 +514,10 @@
       </div>
 
       <div class="win-body">
-        <div class="status-tag">🎙️ WORLD PREMIERE • TUESDAY, JAN 12, 2027 @ 9:30 PM EST</div>
+        <div class="status-tag">WORLD PREMIERE | TUESDAY, JAN 12, 2027 AT 9:30 PM EST</div>
         <h1>Try-IT Labs with APTLee</h1>
         <p class="subtitle">
-          Let's gain skills and break stuff — together!
+          Let's gain skills and break stuff together! (Build | Instrument | Break-Fix | Harden)
         </p>
 
         <!-- Sunken LED Countdown -->
@@ -485,40 +540,56 @@
           </div>
         </div>
 
+        <!-- Free Season 0 Runbooks Group Box -->
+        <fieldset class="channels-group" style="margin-bottom: 14px;">
+          <legend class="channels-legend">Free Season 0 Runbooks (Cross-OS + 4-Check Lab Proof)</legend>
+          <div class="runbooks-grid">
+            <div class="runbook-card">
+              <div>
+                <div class="runbook-ep">EP 0.1 | FOUNDATION</div>
+                <div class="runbook-title">5-VLAN Enterprise Subnetting &amp; CIDR Blueprint</div>
+              </div>
+              <div class="runbook-actions">
+                <a href="runbooks/ep01-subnetting.html" class="win-btn">Read Online</a>
+                <a href="runbooks/01_Enterprise_Subnetting_and_CIDRs.md" download class="win-btn">.MD</a>
+              </div>
+            </div>
+            <div class="runbook-card">
+              <div>
+                <div class="runbook-ep">EP 0.2 | FOUNDATION</div>
+                <div class="runbook-title">Ground Zero Hardware Sizing &amp; Hardening</div>
+              </div>
+              <div class="runbook-actions">
+                <a href="runbooks/ep02-hardware.html" class="win-btn">Read Online</a>
+                <a href="runbooks/02_Tool_Planning_and_Hardware_Sizing.md" download class="win-btn">.MD</a>
+              </div>
+            </div>
+            <div class="runbook-card">
+              <div>
+                <div class="runbook-ep">EP 0.3 | FOUNDATION</div>
+                <div class="runbook-title">Git Version Control &amp; LabOps Secrets Hygiene</div>
+              </div>
+              <div class="runbook-actions">
+                <a href="runbooks/ep03-git-labops.html" class="win-btn">Read Online</a>
+                <a href="runbooks/03_Git_Version_Control_and_LabOps.md" download class="win-btn">.MD</a>
+              </div>
+            </div>
+          </div>
+          <div class="runbook-note">Ep 0.4 (Bare-Metal Proxmox VE 8 Install) unlocks LIVE Tue, Jan 12 at 9:30 PM EST on Twitch.</div>
+        </fieldset>
+
         <!-- Social Channels Group Box -->
         <fieldset class="channels-group">
-          <legend class="channels-legend">Official Broadcast & Community Uplinks</legend>
+          <legend class="channels-legend">Official Broadcast &amp; Community Uplinks</legend>
           <div class="social-links">
-            <a href="https://twitch.tv/tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>📺</span> Twitch
-            </a>
-            <a href="https://youtube.com/@APTLee" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>🔴</span> YouTube
-            </a>
-            <a href="https://bsky.app/profile/tryitlabs.bsky.social" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>🦋</span> Bluesky
-            </a>
-            <a href="https://mastodon.social/@tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>🐘</span> Mastodon
-            </a>
-            <a href="https://x.com/tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>🐦</span> X / Twitter
-            </a>
-            <a href="https://www.linkedin.com/in/larchinal" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>💼</span> LinkedIn
-            </a>
-            <a href="https://github.com/LArchinal75/Try-IT" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>🐙</span> GitHub
-            </a>
-            <a href="https://www.instagram.com/tryitlabs/" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>📸</span> Instagram
-            </a>
-            <a href="https://www.tiktok.com/@tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>📱</span> TikTok
-            </a>
-            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="win-btn">
-              <span>👾</span> Discord
-            </a>
+            <a href="https://twitch.tv/tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">Twitch</a>
+            <a href="https://www.youtube.com/@tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">YouTube</a>
+            <a href="https://bsky.app/profile/tryitlabs.bsky.social" target="_blank" rel="noopener noreferrer" class="win-btn">Bluesky</a>
+            <a href="https://mastodon.social/@tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">Mastodon</a>
+            <a href="https://x.com/tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">X</a>
+            <a href="https://www.linkedin.com/in/larchinal" target="_blank" rel="noopener noreferrer" class="win-btn">LinkedIn</a>
+            <a href="https://www.instagram.com/tryitlabs/" target="_blank" rel="noopener noreferrer" class="win-btn">Instagram</a>
+            <a href="https://www.tiktok.com/@tryitlabs" target="_blank" rel="noopener noreferrer" class="win-btn">TikTok</a>
           </div>
         </fieldset>
       </div>
