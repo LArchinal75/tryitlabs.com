@@ -18,6 +18,7 @@ Official website and free Season 0 Runbooks hub for **Try-IT Labs** (`https://tr
 - **Mastodon:** [mastodon.social/@tryitlabs](https://mastodon.social/@tryitlabs)
 - **Instagram:** [instagram.com/tryitlabs](https://www.instagram.com/tryitlabs/)
 - **TikTok:** [tiktok.com/@tryitlabs](https://www.tiktok.com/@tryitlabs)
+- **Discord:** [discord.gg/CMu4Sptvz2](https://discord.gg/CMu4Sptvz2)
 - **LinkedIn:** [linkedin.com/in/larchinal](https://www.linkedin.com/in/larchinal)
 
 ## License & Attribution
