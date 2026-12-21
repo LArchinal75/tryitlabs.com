@@ -19,3 +19,6 @@ Official website and free Season 0 Runbooks hub for **Try-IT Labs** (`https://tr
 - **Instagram:** [instagram.com/tryitlabs](https://www.instagram.com/tryitlabs/)
 - **TikTok:** [tiktok.com/@tryitlabs](https://www.tiktok.com/@tryitlabs)
 - **LinkedIn:** [linkedin.com/in/larchinal](https://www.linkedin.com/in/larchinal)
+
+## License & Attribution
+All Season 0 runbooks and public materials are licensed under **CC BY-NC-SA 4.0** (free for personal learning and homelabs with credit to Try-IT Labs; non-commercial). See [LICENSE](LICENSE) for details.
